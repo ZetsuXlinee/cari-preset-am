@@ -1,0 +1,8 @@
+{
+  "name": "cari-preset-am",
+  "version": "1.0.0",
+  "description": "Cari Preset AM - pencari preset Alight Motion dari link video",
+  "author": "KizzuRyuichi",
+  "private": true,
+  "dependencies": { "axios": "^1.7.0" }
+}
