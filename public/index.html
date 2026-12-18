@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Cari Preset AM</title>
+<meta name="description" content="Cari preset Alight Motion dari link video TikTok, YouTube, atau Instagram.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="KizzuRyuichi">
+<style>
+:root{--bg:#180f2b;--panel:#241a3d;--line:#3a2d5c;--ink:#f3eeff;--mute:#a99bcf;--pink:#ff4f93;--lilac:#c6b3ff;--ok:#5ee6b0;--err:#ff7a7a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.25em}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+header{padding:22px 0 0;display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+header .i{width:30px;height:30px;color:var(--pink)}
+h1{font-size:clamp(30px,8vw,48px);line-height:1.08;margin:34px 0 10px;letter-spacing:-.02em}
+.lead{color:var(--mute);max-width:46ch;margin:0 0 24px}
+.timeline{display:flex;align-items:center;gap:0;margin:0 0 14px;color:var(--line)}
+.timeline hr{flex:1;border:0;border-top:2px solid var(--line);margin:0}
+.timeline .i{width:16px;height:16px;fill:var(--pink);stroke:var(--pink)}
+.timeline .i.d{fill:var(--lilac);stroke:var(--lilac)}
+form{display:flex;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px}
+form:focus-within{border-color:var(--pink)}
+form .i{align-self:center;margin-left:6px;color:var(--mute)}
+input{flex:1;min-width:0;background:none;border:0;color:var(--ink);font:inherit;padding:10px 4px;outline:0}
+button,.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink);background:var(--line)}
+button:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--lilac);outline-offset:2px}
+.go{background:var(--pink);color:#2a0716}
+button:disabled{opacity:.6;cursor:wait}
+.plats{display:flex;gap:14px;margin:12px 2px 0;color:var(--mute);font-size:14px}
+.plats span{display:inline-flex;gap:6px;align-items:center}
+#out{margin:26px 0}
+.msg{display:flex;gap:10px;align-items:flex-start;padding:14px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.msg.err{border-color:var(--err);color:var(--err)}
+.spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.head{display:flex;gap:14px;padding:14px}
+.head img,.ph{width:96px;height:128px;object-fit:cover;border-radius:10px;background:var(--line);display:grid;place-items:center;color:var(--mute);flex:none}
+.head h2{font-size:17px;margin:0 0 6px;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mute);font-size:14px}
+.meta span{display:inline-flex;gap:5px;align-items:center}
+.links{border-top:1px solid var(--line)}
+.link{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line)}
+.link:last-child{border:0}
+.link b{display:block;overflow-wrap:anywhere}.link small{color:var(--mute)}
+.acts{display:flex;gap:6px;flex:none}
+.src{padding:10px 14px;color:var(--mute);font-size:13px;display:flex;gap:6px;align-items:center;border-top:1px solid var(--line)}
+section.how{margin:44px 0 0}
+section.how h3{font-size:20px;margin:0 0 14px}
+.step{display:flex;gap:12px;margin:0 0 14px}
+.step .i{color:var(--pink);width:28px;height:28px}
+.step p{margin:0;color:var(--mute)}.step b{color:var(--ink)}
+footer{margin:44px 0 28px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+footer b{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-logo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-paste" viewBox="0 0 24 24"><rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V4h6v1"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><path d="M12 16.5v.5"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><path d="M12 3 21 12 12 21 3 12z"/></symbol>
+<symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3v11a4 4 0 1 1-4-4"/><path d="M14 3c0 3 2 5 5 5"/></symbol>
+<symbol id="i-yt" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/></symbol>
+<symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+<symbol id="i-open" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="i-load" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/></symbol>
+</defs></svg>
+
+<div class="wrap">
+<header><svg class="i"><use href="#i-logo"/></svg>Cari Preset AM</header>
+
+<h1>Temukan preset Alight Motion dari link video</h1>
+<p class="lead">Tempel link TikTok, YouTube, atau Instagram. Link download presetnya muncul di sini.</p>
+
+<div class="timeline" aria-hidden="true">
+<svg class="i"><use href="#i-key"/></svg><hr><svg class="i d"><use href="#i-key"/></svg><hr><svg class="i"><use href="#i-key"/></svg><hr><svg class="i d"><use href="#i-key"/></svg>
+</div>
+
+<form id="f">
+<svg class="i"><use href="#i-search"/></svg>
+<input id="u" type="url" inputmode="url" placeholder="https://www.tiktok.com/@user/video/..." aria-label="Link video" required autocomplete="off">
+<button type="button" id="paste" title="Tempel dari clipboard" aria-label="Tempel dari clipboard"><svg class="i"><use href="#i-paste"/></svg></button>
+<button class="go" id="go"><svg class="i"><use href="#i-search"/></svg>Cari preset</button>
+</form>
+<div class="plats">
+<span><svg class="i"><use href="#i-tiktok"/></svg>TikTok</span>
+<span><svg class="i"><use href="#i-yt"/></svg>YouTube</span>
+<span><svg class="i"><use href="#i-ig"/></svg>Instagram</span>
+</div>
+
+<div id="out" aria-live="polite"></div>
+
+<section class="how">
+<h3>Cara kerja</h3>
+<div class="step"><svg class="i"><use href="#i-paste"/></svg><p><b>Tempel link.</b> Salin link video edit yang memakai preset Alight Motion.</p></div>
+<div class="step"><svg class="i"><use href="#i-bolt"/></svg><p><b>Server mencari.</b> Server mencoba Rin API lebih dulu. Kalau gagal, server pindah ke BintangAPI.</p></div>
+<div class="step"><svg class="i"><use href="#i-down"/></svg><p><b>Unduh preset.</b> Link preset tampil bersama info video. Buka atau salin linknya.</p></div>
+<div class="step"><svg class="i"><use href="#i-shield"/></svg><p><b>Aman dipakai.</b> Website hanya menerima link dari tiga platform di atas dan membatasi jumlah pencarian per menit.</p></div>
+</section>
+
+<footer>
+<svg class="i"><use href="#i-code"/></svg>Dikembangkan oleh <b>KizzuRyuichi</b>
+</footer>
+</div>
+
+<script>
+const $ = s => document.querySelector(s)
+const out = $('#out'), go = $('#go'), inp = $('#u')
+const ic = n => { const s = document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('class','i'); const u = document.createElementNS('http://www.w3.org/2000/svg','use'); u.setAttribute('href','#i-'+n); s.appendChild(u); return s }
+const el = (t, c, ...k) => { const e = document.createElement(t); if (c) e.className = c; e.append(...k); return e }
+const num = n => (Number(n) || 0).toLocaleString('id-ID')
+const safe = u => /^https?:\/\//i.test(u || '') ? u : '#'
+const platIcon = p => ({tiktok:'tiktok',youtube:'yt',instagram:'ig'})[String(p).toLowerCase()] || 'film'
+
+function status(kind, text) {
+  out.replaceChildren(el('div', 'msg' + (kind === 'err' ? ' err' : ''), ic(kind === 'err' ? 'alert' : 'load'), text))
+  if (kind === 'load') out.firstChild.firstChild.classList.add('spin')
+}
+function stat(icon, text) { return el('span', '', ic(icon), text) }
+
+function render(d) {
+  let thumb
+  if (d.thumb) {
+    thumb = el('img'); thumb.src = safe(d.thumb); thumb.alt = ''; thumb.referrerPolicy = 'no-referrer'
+    thumb.onerror = () => thumb.replaceWith(el('div', 'ph', ic('film')))
+  } else thumb = el('div', 'ph', ic('film'))
+  const meta = el('div', 'meta',
+    stat(platIcon(d.platform), String(d.platform).toUpperCase()),
+    stat('user', d.author + (d.username ? ' (@' + d.username + ')' : '')),
+    stat('eye', num(d.views)), stat('heart', num(d.likes)), stat('chat', num(d.comments)))
+  if (d.duration != null) meta.append(stat('clock', d.duration + ' dtk'))
+  const head = el('div', 'head', thumb, el('div', '', el('h2', '', d.title), meta))
+  const list = el('div', 'links')
+  d.links.forEach(l => {
+    const info = el('div', '', el('b', '', l.label))
+    const sub = [l.type, l.size].filter(Boolean).join(' - ')
+    if (sub) info.append(el('small', '', sub))
+    const a = el('a', 'btn go', ic('down'), 'Unduh'); a.href = safe(l.url); a.target = '_blank'; a.rel = 'noopener noreferrer'
+    const c = el('button', '', ic('copy'), 'Salin'); c.type = 'button'
+    c.onclick = async () => { try { await navigator.clipboard.writeText(l.url); c.replaceChildren(ic('check'), 'Tersalin') } catch { c.textContent = 'Gagal' } }
+    list.append(el('div', 'link', info, el('div', 'acts', a, c)))
+  })
+  const card = el('div', 'card', head, list, el('div', 'src', ic('bolt'), 'Sumber data: ' + d.source))
+  if (d.url) { const v = el('a', 'btn', ic('open'), 'Video sumber'); v.href = safe(d.url); v.target = '_blank'; v.rel = 'noopener noreferrer'; card.querySelector('.src').append(v) }
+  out.replaceChildren(card)
+}
+
+$('#f').addEventListener('submit', async e => {
+  e.preventDefault()
+  go.disabled = true
+  status('load', 'Mencari preset...')
+  try {
+    const r = await fetch('/api/amfind?url=' + encodeURIComponent(inp.value.trim()))
+    const j = await r.json()
+    if (!j.ok) throw new Error(j.error)
+    render(j.data)
+  } catch (err) {
+    status('err', err.message || 'Terjadi kesalahan. Coba lagi.')
+  } finally { go.disabled = false }
+})
+$('#paste').onclick = async () => { try { inp.value = await navigator.clipboard.readText(); inp.focus() } catch { inp.focus() } }
+</script>
+</body>
+</html>
