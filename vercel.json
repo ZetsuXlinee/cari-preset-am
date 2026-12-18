@@ -1,0 +1,3 @@
+{
+  "functions": { "api/amfind.js": { "maxDuration": 30 } }
+}
